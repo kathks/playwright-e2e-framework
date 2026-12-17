@@ -12,14 +12,14 @@ export class HeaderComponent {
   readonly cartLink: Locator;
   readonly cartBadge: Locator;
   private readonly burgerButton: Locator;
-  private readonly logoutLink: Locator;
+  private readonly logoutButton: Locator;
 
   constructor(page: Page) {
     this.root = page.locator('.primary_header');
     this.cartLink = page.locator('.shopping_cart_link');
     this.cartBadge = page.locator('.shopping_cart_badge');
     this.burgerButton = page.getByRole('button', { name: 'Open Menu' });
-    this.logoutLink = page.getByRole('link', { name: 'Logout' });
+    this.logoutButton = page.getByRole('button', { name: 'Logout' });
   }
 
   /** Number of items in the cart. Returns 0 when the badge is absent. */
@@ -42,7 +42,7 @@ export class HeaderComponent {
 
   async logout(): Promise<void> {
     await this.burgerButton.click();
-    await this.logoutLink.click();
+    await this.logoutButton.click();
   }
 
   async expectVisible(): Promise<void> {
